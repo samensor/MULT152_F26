@@ -7,6 +7,8 @@ public class PlayerGrab : MonoBehaviour
 
     public Transform holdPoint;
 
+    public float carriedweight = 0f;
+
     private GameObject holdObject;
 
     void Update()
@@ -57,12 +59,12 @@ public class PlayerGrab : MonoBehaviour
 
         holdObject.transform.SetParent(null);
 
-        
+
         if (rb != null)
         {
             rb.isKinematic = false;
         }
 
         holdObject = null;
-    } 
-} 
+    }
+}
