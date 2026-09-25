@@ -20,6 +20,8 @@ public class PlayerJump : MonoBehaviour
     private Rigidbody rb;
     private bool isGrounded;
 
+    public float CurrentJumpForce { get; private set; }
+
     void Start()
     {
         rb = GetComponent<Rigidbody>();
@@ -27,6 +29,15 @@ public class PlayerJump : MonoBehaviour
 
     void Update()
     {
+        CurrentJumpForce = jumpForce;
+
+        if (playerGrab.carriedWeight > 0)
+        {
+            CurrentJumpForce -= playerGrab.carriedWeight * 0.5f;
+        }
+
+        CurrentJumpForce = Mathf.Max(CurrentJumpForce, 2f);
+
         isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundLayer);
 
         if (jumpAction.action.triggered && isGrounded)
@@ -37,14 +48,7 @@ public class PlayerJump : MonoBehaviour
 
     void Jump()
     {
-        float finalJumpForce = jumpForce;
-
-        if (playerGrab.carriedweight > 0)
-        {
-            finalJumpForce -= playerGrab.carriedweight * 0.1f;
-        }
-
-        finalJumpForce = Mathf.Max(finalJumpForce, 2f);
-        rb.AddForce(Vector3.up * finalJumpForce, ForceMode.Impulse);
+        rb.AddForce(Vector3.up * CurrentJumpForce, ForceMode.Impulse);
     }
 }
+

@@ -4,18 +4,24 @@ using UnityEngine.InputSystem;
 public class PlayerGrab : MonoBehaviour
 {
     public InputActionReference grabAction;
+    public Transform heldPoint;
 
-    public Transform holdPoint;
+    [HideInInspector]
+    public string carriedItemName = "Nothing";
+    public float carriedWeight;
 
-    public float carriedweight = 0f;
+    private GameObject heldObject;
 
-    private GameObject holdObject;
+    public GameObject HeldObject
+    {
+        get { return heldObject; }
+    }
 
     void Update()
     {
         if (grabAction != null && grabAction.action.triggered)
         {
-            if (holdObject == null)
+            if (heldObject == null)
             {
                 TryGrab();
             }
@@ -36,13 +42,15 @@ public class PlayerGrab : MonoBehaviour
 
             if (grabObject != null && grabObject.playerInRange)
             {
-                holdObject = col.gameObject;
+                heldObject = col.gameObject;
 
-                holdObject.transform.SetParent(holdPoint);
-                holdObject.transform.localPosition = Vector3.zero;
+                carriedItemName = grabObject.itemName;
+                carriedWeight = grabObject.weight;
 
+                heldObject.transform.SetParent(heldPoint);
+                heldObject.transform.localPosition = Vector3.zero;
 
-                Rigidbody rb = holdObject.GetComponent<Rigidbody>();
+                Rigidbody rb = heldObject.GetComponent<Rigidbody>();
                 if (rb != null)
                 {
                     rb.isKinematic = true;
@@ -55,16 +63,24 @@ public class PlayerGrab : MonoBehaviour
 
     void DropObject()
     {
-        Rigidbody rb = holdObject.GetComponent<Rigidbody>();
+        ReleaseHeldObject();
+    }
 
-        holdObject.transform.SetParent(null);
+    
+    public void ReleaseHeldObject()
+    {
+        if (heldObject == null) return;
 
+        Rigidbody rb = heldObject.GetComponent<Rigidbody>();
+        heldObject.transform.SetParent(null);
 
         if (rb != null)
         {
             rb.isKinematic = false;
         }
 
-        holdObject = null;
+        heldObject = null;
+        carriedItemName = "Nothing";
+        carriedWeight = 0f;
     }
 }

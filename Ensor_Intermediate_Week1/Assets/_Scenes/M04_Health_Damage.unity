@@ -355,7 +355,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3544546a8fd30e84ba66c1217e6029a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerJump
-  jumpForce: 8
+  jumpForce: 15
   jumpAction: {fileID: 2821231556719428919, guid: 9d58b222a12616047b69109a4d9b620d, type: 3}
   groundCheck: {fileID: 1150695305}
   groundDistance: 0.25
@@ -1025,7 +1025,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b1a2ec739faac414c8f1908fea12fbde, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GrabObject
-  objectWeight: 100
+  objectWeight: 45
   playerInRange: 0
 --- !u!1 &1139724488
 GameObject:
