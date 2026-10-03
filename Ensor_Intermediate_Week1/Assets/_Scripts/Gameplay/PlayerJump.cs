@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class PlayerJump : MonoBehaviour
 {
     [Header("Jump Settings")]
-    public float jumpForce = 8f;
+    public float jumpForce = 5f;
 
     [Header("Input")]
     public InputActionReference jumpAction;
@@ -14,10 +14,11 @@ public class PlayerJump : MonoBehaviour
     public float groundDistance = 0.25f;
     public LayerMask groundLayer;
 
-    [Header("Weight Settings")]
+    [Header("Weight Setting")]
     public PlayerGrab playerGrab;
 
     private Rigidbody rb;
+
     private bool isGrounded;
 
     public float CurrentJumpForce { get; private set; }
@@ -36,7 +37,7 @@ public class PlayerJump : MonoBehaviour
             CurrentJumpForce -= playerGrab.carriedWeight * 0.5f;
         }
 
-        CurrentJumpForce = Mathf.Max(CurrentJumpForce, 2f);
+        CurrentJumpForce = Mathf.Max(CurrentJumpForce, 0.5f);
 
         isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundLayer);
 
@@ -51,4 +52,3 @@ public class PlayerJump : MonoBehaviour
         rb.AddForce(Vector3.up * CurrentJumpForce, ForceMode.Impulse);
     }
 }
-

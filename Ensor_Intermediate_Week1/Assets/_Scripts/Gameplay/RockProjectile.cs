@@ -13,6 +13,7 @@ public class RockProjectile : MonoBehaviour
             if (enemy != null)
             {
                 enemy.TakeDamage(damage);
+                Debug.Log(collision.gameObject.name + " took damage, Health: " + enemy.health);
             }
         }
     }

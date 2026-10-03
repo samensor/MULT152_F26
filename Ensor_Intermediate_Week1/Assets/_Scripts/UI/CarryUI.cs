@@ -7,8 +7,24 @@ public class CarryUI : MonoBehaviour
 
     public TextMeshProUGUI carryInfoText;
 
+    public TextMeshProUGUI targetInfoText;
+
+    public PlayerJump playerJump;
+
+    public PlayerTargeting targeting;
+
+    string targetName = "None";
+
     void Update()
     {
-        carryInfoText.text = "Carrying: " + playerGrab.carriedItemName + "\nweight: " + playerGrab.carriedWeight;
+        if (targeting.CurrentTarget != null)
+        {
+            targetName = targeting.CurrentTarget.name;
+        }
+
+        carryInfoText.text = "Carrying: " + playerGrab.carriedItemName +
+        "\nWeight: " + playerGrab.carriedWeight + "\nJump Force: " + playerJump.CurrentJumpForce.ToString("F1");
+
+        targetInfoText.text = "Target: " + targetName;
     }
 }
