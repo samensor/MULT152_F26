@@ -6,6 +6,8 @@ public class PlayerTargeting : MonoBehaviour
 {
     public InputActionReference cycleTargetAction;
 
+    public bool IsLockedOn { get; private set; }
+
     private List<EnemyTarget> enemies = new List<EnemyTarget>();
 
     private int currentIndex = -1;
@@ -24,6 +26,38 @@ public class PlayerTargeting : MonoBehaviour
             }
 
             return enemies[currentIndex];
+        }
+    }
+
+    public EnemyTarget LockedTarget
+    {
+        get
+        {
+            if (currentIndex < 0 || currentIndex >= enemies.Count)
+            {
+                return null;
+            }
+
+            return enemies[currentIndex];
+        }
+    }
+
+    public void ToggleLock()
+    {
+        if (enemies.Count == 0)
+        {
+            return;
+        }
+
+        IsLockedOn = !IsLockedOn;
+
+        if (IsLockedOn)
+        {
+            Debug.Log("Locked: " + LockedTarget.name);
+        }
+        else
+        {
+            Debug.Log("Lock Released");
         }
     }
 
@@ -62,35 +96,6 @@ public class PlayerTargeting : MonoBehaviour
         if (enemies.Count == 0)
         {
             return;
-        }
-
-        //Rest Previous Color
-        if (previousTarget != null)
-        {
-            Renderer oldR = previousTarget.GetComponent<Renderer>();
-
-            if (oldR != null)
-            {
-                oldR.material.SetColor("_BaseColor", gray73);
-            }
-        }
-
-        currentIndex++;
-
-        if (currentIndex >= enemies.Count)
-        {
-            currentIndex = 0;
-        }
-
-        previousTarget = CurrentTarget;
-
-        Debug.Log("Target Selected: " + CurrentTarget.name);
-
-        Renderer r = CurrentTarget.GetComponent<Renderer>();
-
-        if (r != null)
-        {
-            r.material.SetColor("_BaseColor", Color.red);
         }
     }
 }

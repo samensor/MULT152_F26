@@ -1,31 +1,17 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+
 public class FPCameraLook : MonoBehaviour
 {
-    [Header("References")]
+    [Header("Reference")]
     public Transform playerBody;
     public InputActionReference lookAction;
 
-    [Header("Camera Settings")]
-    public float lookSensitivity = 2f;
+    [Header("Camera Setting")]
+    public float lookSensitivity = 100f;
     public float minPitch = -80f;
     public float maxPitch = 80f;
     private float pitch = 0f;
-
-
-    private void OnEnable()
-    {
-        lookAction.action.Enable();
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-    }
-
-
-    private void OnDisable()
-    {
-        lookAction.action.Disable();
-    }
-
 
     void Update()
     {
