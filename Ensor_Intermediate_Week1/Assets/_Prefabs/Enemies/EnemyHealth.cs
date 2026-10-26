@@ -2,7 +2,14 @@ using UnityEngine;
 
 public class EnemyHealth : MonoBehaviour
 {
-    public int health = 50;
+    public int maxHealth = 50;
+
+    public int health;
+
+    void Start()
+    {
+        health = maxHealth;
+    }
 
     public void TakeDamage(int damage)
     {

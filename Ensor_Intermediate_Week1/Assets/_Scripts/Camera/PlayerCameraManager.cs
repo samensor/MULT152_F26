@@ -7,6 +7,7 @@ public enum CameraMode
     FirstPerson,
     ThirdPerson,
     FocusAim,
+    ShoulderAim,
     LockOn
 }
 

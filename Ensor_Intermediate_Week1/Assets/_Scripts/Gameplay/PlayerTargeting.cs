@@ -44,7 +44,7 @@ public class PlayerTargeting : MonoBehaviour
 
     public void ToggleLock()
     {
-        if (enemies.Count == 0)
+        if (CurrentTarget == null)
         {
             return;
         }
@@ -92,10 +92,11 @@ public class PlayerTargeting : MonoBehaviour
 
     public void CycleTarget()
     {
-
         if (enemies.Count == 0)
         {
             return;
         }
+
+        //Rest Previous Color
     }
 }
