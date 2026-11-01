@@ -4,13 +4,13 @@ public class GrabObject : MonoBehaviour
 {
     [Header("Item Infromation")]
     public string itemName = "New Item";
-
+    
     [Header("Object Weight")]
     public float weight = 10f;
 
     [Header("Attack Settings")]
     public bool canBeThrown = false;
-
+    
     [HideInInspector]
     public bool playerInRange = false;
 

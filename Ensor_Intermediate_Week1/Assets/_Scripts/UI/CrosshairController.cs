@@ -30,7 +30,7 @@ public class CrosshairController : MonoBehaviour
         {
             return;
         }
-
+        
         if (playerTargeting.CurrentTarget != null)
         {
             crosshair.color = targetColor;

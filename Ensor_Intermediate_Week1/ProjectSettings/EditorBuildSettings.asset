@@ -9,4 +9,4 @@ EditorBuildSettings:
     path: Assets/OutdoorsScene.unity
     guid: 8124e5870f4fd4c779e7a5f994e84ad1
   m_configObjects:
-    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 9d58b222a12616047b69109a4d9b620d, type: 3}
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: c2083bbff321ba744a0c43ceda374336, type: 3}

@@ -1,14 +1,2 @@
 fileFormatVersion: 2
-guid: 3544546a8fd30e84ba66c1217e6029a3
-MonoImporter:
-  externalObjects: {}
-  serializedVersion: 2
-  defaultReferences:
-  - jumpAction: {fileID: 2821231556719428919, guid: 9d58b222a12616047b69109a4d9b620d, type: 3}
-  - groundCheck: {instanceID: 0}
-  - playerGrab: {instanceID: 0}
-  executionOrder: 0
-  icon: {instanceID: 0}
-  userData: 
-  assetBundleName: 
-  assetBundleVariant: 
+guid: 2f38c99d054f0de409f437e0a04720c5

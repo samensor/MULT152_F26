@@ -14,8 +14,6 @@ public class PlayerTargeting : MonoBehaviour
 
     private EnemyTarget previousTarget;
 
-    Color gray73 = new Color(0.7294f, 0.7294f, 0.7294f, 1f);
-
     public EnemyTarget CurrentTarget
     {
         get
@@ -53,7 +51,7 @@ public class PlayerTargeting : MonoBehaviour
 
         if (IsLockedOn)
         {
-            Debug.Log("Locked: " + LockedTarget.name);
+           Debug.Log("Locked: " + LockedTarget.name); 
         }
         else
         {
@@ -98,5 +96,37 @@ public class PlayerTargeting : MonoBehaviour
         }
 
         //Rest Previous Color
+        if (previousTarget != null)
+        {
+            previousTarget.SetTargeted(false);
+        }
+
+        currentIndex++;
+
+        if (currentIndex >= enemies.Count)
+        {
+            ClearTarget();
+            return;
+        }
+
+        previousTarget = CurrentTarget;
+
+        Debug.Log("Target Selected: " + CurrentTarget.name);
+
+        CurrentTarget.SetTargeted(true);
+    }
+
+    public void ClearTarget()
+    {
+        if (previousTarget != null)
+        {
+            previousTarget.SetTargeted(false);
+        }
+
+        currentIndex = -1;
+        previousTarget = null;
+        IsLockedOn = false;
+
+        Debug.Log("Target Cleared");
     }
 }

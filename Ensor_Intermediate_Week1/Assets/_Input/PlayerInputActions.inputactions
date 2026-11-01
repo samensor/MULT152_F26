@@ -1,16 +1,26 @@
 {
     "version": 1,
-    "name": "Input Actions",
+    "name": "PlayerInputActions",
     "maps": [
         {
-            "name": "Movement",
-            "id": "3d816f11-879e-49e2-9b1c-ae065d983118",
+            "name": "Player",
+            "id": "3bad685f-d9c6-40ab-b96f-8c933304adec",
             "actions": [
+                {
+                    "name": "Click",
+                    "type": "Button",
+                    "id": "345863b0-9769-4dac-9812-33b8b8207f1e",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
                 {
                     "name": "Move",
                     "type": "Value",
-                    "id": "a2ac0152-632f-4774-bdb5-74ce92d7d7bc",
-                    "expectedControlType": "Vector2",
+                    "id": "f9b9c81d-7299-465b-9a48-1e9ae6a4600a",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true,
@@ -19,7 +29,7 @@
                 {
                     "name": "Grab",
                     "type": "Button",
-                    "id": "de7dde8a-f46b-431e-8a66-6878a0bbed48",
+                    "id": "3a77afab-3cfe-4ac7-a21d-0fecb99c66ed",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -29,7 +39,7 @@
                 {
                     "name": "Jump",
                     "type": "Button",
-                    "id": "39c039e1-0ef0-4bd0-aa1a-11595caa70ab",
+                    "id": "854c5a7e-6e8b-49cb-8ad0-ffb9c8fe41ef",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -39,7 +49,7 @@
                 {
                     "name": "Throw",
                     "type": "Button",
-                    "id": "0d82c912-d1fc-4931-9ec7-fa539596de62",
+                    "id": "27fa5eac-3387-4378-8a29-008eaaf1718a",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -47,9 +57,49 @@
                     "priority": 0
                 },
                 {
-                    "name": "Target",
+                    "name": "CycleTarget",
                     "type": "Button",
-                    "id": "c9404f16-a5d9-4479-a13f-df3181c2869c",
+                    "id": "0f7eb519-88a5-4cf2-8513-2c261d476f0b",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Look",
+                    "type": "Value",
+                    "id": "493fc384-b9b1-4fb5-84cd-e687bc9e00c8",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true,
+                    "priority": 0
+                },
+                {
+                    "name": "ToggleCamera",
+                    "type": "Button",
+                    "id": "c060af82-c406-4677-bba5-6e7df3981837",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Aim",
+                    "type": "Button",
+                    "id": "6bcf9d98-8c0a-4a86-92be-5b96e584e862",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "LockOn",
+                    "type": "Button",
+                    "id": "cae81d55-25d8-420b-b1e2-ee780dbed2f9",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -59,8 +109,19 @@
             ],
             "bindings": [
                 {
+                    "name": "",
+                    "id": "b8283ba1-ee01-4bdc-899f-f43548e3543f",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Click",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
                     "name": "2D Vector",
-                    "id": "bff0c2d2-3f80-454f-a2f2-10e704e36387",
+                    "id": "1fd5103f-39d8-432f-947a-925a7f56dc6a",
                     "path": "2DVector",
                     "interactions": "",
                     "processors": "",
@@ -71,7 +132,7 @@
                 },
                 {
                     "name": "up",
-                    "id": "81727266-1c81-4b5f-9090-cb71a433a5ac",
+                    "id": "f3c115b4-aebf-4c17-a0dc-e159877adbcb",
                     "path": "<Keyboard>/w",
                     "interactions": "",
                     "processors": "",
@@ -82,7 +143,7 @@
                 },
                 {
                     "name": "down",
-                    "id": "a4058627-ebb1-443a-b13e-a7d3e885d6db",
+                    "id": "e59ffa9f-9b42-448c-8f0e-4c55b6233a74",
                     "path": "<Keyboard>/s",
                     "interactions": "",
                     "processors": "",
@@ -93,7 +154,7 @@
                 },
                 {
                     "name": "left",
-                    "id": "79dd977e-2a45-4cf2-91d6-2523f2725dca",
+                    "id": "a0c5397f-d2a2-4588-afba-6cc50dac9cb7",
                     "path": "<Keyboard>/a",
                     "interactions": "",
                     "processors": "",
@@ -104,7 +165,7 @@
                 },
                 {
                     "name": "right",
-                    "id": "d09063b3-7381-4ec7-a89f-e0d42faf0e8f",
+                    "id": "10badf91-390a-4aec-8833-b6af9fe0f001",
                     "path": "<Keyboard>/d",
                     "interactions": "",
                     "processors": "",
@@ -115,7 +176,7 @@
                 },
                 {
                     "name": "",
-                    "id": "04a6ccec-9f01-4ada-b7be-1bfbd80e8362",
+                    "id": "83f63305-85aa-4fb2-9684-32a3227fbb2d",
                     "path": "<Keyboard>/e",
                     "interactions": "",
                     "processors": "",
@@ -126,7 +187,7 @@
                 },
                 {
                     "name": "",
-                    "id": "d492f45e-47ac-4246-9fe1-b26f29b4d4ac",
+                    "id": "7b7b56b7-40ae-4264-9643-ca2839d6d5ae",
                     "path": "<Keyboard>/space",
                     "interactions": "",
                     "processors": "",
@@ -137,7 +198,7 @@
                 },
                 {
                     "name": "",
-                    "id": "3d421873-ac1c-4590-9315-90e18e58d697",
+                    "id": "84a98c4e-19c9-4912-95d2-204e2d69ed32",
                     "path": "<Mouse>/leftButton",
                     "interactions": "",
                     "processors": "",
@@ -148,66 +209,18 @@
                 },
                 {
                     "name": "",
-                    "id": "f490b8e9-1ad9-4d48-8318-4655d886283b",
+                    "id": "185ced7e-e892-4179-b80d-7c4b6288ecc1",
                     "path": "<Keyboard>/tab",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Target",
+                    "action": "CycleTarget",
                     "isComposite": false,
                     "isPartOfComposite": false
-                }
-            ]
-        },
-        {
-            "name": "Player",
-            "id": "775c859f-54a6-431d-87bf-21802eb10a7b",
-            "actions": [
-                {
-                    "name": "Look",
-                    "type": "Button",
-                    "id": "1e14106a-833d-49bc-bcc8-4056dd3b1b2d",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": true,
-                    "priority": 0
                 },
-                {
-                    "name": "ToggleCamera",
-                    "type": "Button",
-                    "id": "91b4f091-65f1-4eeb-8503-df66c46180c1",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
-                    "name": "Aim",
-                    "type": "Button",
-                    "id": "c1ed0d90-1385-40ec-b156-ac34cbc60e11",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
-                    "name": "LockOn",
-                    "type": "Button",
-                    "id": "cb756125-6772-483b-9fa7-673db6aecd0a",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                }
-            ],
-            "bindings": [
                 {
                     "name": "",
-                    "id": "2c8e7a5a-cb77-4576-8f66-10dbb29123f3",
+                    "id": "00d44792-5f7c-42df-93b5-aa70ba0fa29c",
                     "path": "<Mouse>/delta",
                     "interactions": "",
                     "processors": "",
@@ -218,19 +231,8 @@
                 },
                 {
                     "name": "",
-                    "id": "6054b3f9-017c-4bc4-893c-d47eb68dd123",
-                    "path": "<Gamepad>/rightStick",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Look",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "1b13f353-a10f-490f-8395-bab25894db07",
-                    "path": "<Keyboard>/c",
+                    "id": "be797350-15d0-4474-bec6-5d3af4236c0f",
+                    "path": "<Keyboard>/v",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -240,7 +242,7 @@
                 },
                 {
                     "name": "",
-                    "id": "cf00dc77-643c-40bb-84ab-9fa43f2ebb35",
+                    "id": "08c3e545-bdfe-403d-85c2-9ec73c719635",
                     "path": "<Mouse>/rightButton",
                     "interactions": "",
                     "processors": "",
@@ -251,70 +253,12 @@
                 },
                 {
                     "name": "",
-                    "id": "a638ad26-7525-40aa-bdd8-6b48b966dae5",
-                    "path": "<Mouse>/leftButton",
+                    "id": "ab730767-51db-4619-95bd-c0e90776c98c",
+                    "path": "<Keyboard>/leftShift",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
                     "action": "LockOn",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                }
-            ]
-        },
-        {
-            "name": "Restart",
-            "id": "8b5228c3-1f51-4a6b-a44d-520f05e14bfb",
-            "actions": [
-                {
-                    "name": "Restart",
-                    "type": "Button",
-                    "id": "189ab56a-cadb-4d5e-a1a3-905893664725",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                }
-            ],
-            "bindings": [
-                {
-                    "name": "",
-                    "id": "7b2368f0-1bf4-48ad-96d0-6e9f12f58a12",
-                    "path": "<Keyboard>/r",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Restart",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                }
-            ]
-        },
-        {
-            "name": "Pause",
-            "id": "7a434a69-963b-4dc9-b88b-cf34b30ff51c",
-            "actions": [
-                {
-                    "name": "Pause",
-                    "type": "Button",
-                    "id": "103ccd3a-8cf0-48a7-86d0-55b5208b6e57",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                }
-            ],
-            "bindings": [
-                {
-                    "name": "",
-                    "id": "92a06921-8585-4195-8f28-9a8dd6738734",
-                    "path": "<Keyboard>/escape",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Pause",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
