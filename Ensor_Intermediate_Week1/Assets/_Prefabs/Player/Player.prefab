@@ -263,12 +263,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ab5200358b83d74b8410a30c19edb0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  healthSlider: {fileID: 0}
-  healthFill: {fileID: 0}
-  healthText: {fileID: 0}
-  maxHealth: 100
+  config: {fileID: 11400000, guid: ca706cccbc31c3f4ca25528d5ad08a11, type: 2}
   currentHealth: 0
-  damageEffects: {fileID: 0}
 --- !u!1 &1043390621565897555
 GameObject:
   m_ObjectHideFlags: 0

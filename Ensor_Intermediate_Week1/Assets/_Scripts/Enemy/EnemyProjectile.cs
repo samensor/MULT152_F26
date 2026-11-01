@@ -1,4 +1,4 @@
-using UnityEngine;
+/* using UnityEngine;
 
 public class EnemyProjectile : MonoBehaviour
 {
@@ -18,4 +18,4 @@ public class EnemyProjectile : MonoBehaviour
 
         Destroy(gameObject);
     }
-}
+} */

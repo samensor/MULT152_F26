@@ -2,39 +2,27 @@ using UnityEngine;
 
 public class EnemyAttack : MonoBehaviour
 {
-    public int damage = 10;
-    public float attackRange = 2f;
-    public float attackCooldown = 1f;
-    private float lastAttackTime;
-    private Transform player;
-    private void Start()
+    public AttackConfig config;
+    float lastAttackTime;
+
+    void Update()
     {
-        GameObject playerObject =
-            GameObject.FindGameObjectWithTag("Player");
-        if (playerObject != null)
+        if (config == null) return;
+        if (Time.time < lastAttackTime + config.cooldown) return;
+
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player == null) return;
+
+        float distance = Vector3.Distance(transform.position, player.transform.position);
+
+        if (distance <= config.range)
         {
-            player = playerObject.transform;
-        }
-    }
-    private void Update()
-    {
-        if (Time.time < lastAttackTime + attackCooldown)
-            return;
-        if (player == null)
-            return;
-        float distance =
-            Vector3.Distance(
-                transform.position,
-                player.position);
-        if (distance <= attackRange)
-        {
-            Health health =
-                player.GetComponent<Health>();
-            if (health == null)
-                return;
-            health.TakeDamage(damage);
-            lastAttackTime = Time.time;
-            Debug.Log("Player Hit");
+            Health health = player.GetComponent<Health>();
+            if (health != null)
+            {
+                health.currentHealth -= config.damage;
+                lastAttackTime = Time.time;
+            }
         }
     }
 }
