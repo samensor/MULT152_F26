@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1275264236058687830}
   - component: {fileID: 6115864585766235956}
   - component: {fileID: 358681708802707933}
-  - component: {fileID: 809086441401923784}
+  - component: {fileID: 4308135540559806728}
   m_Layer: 0
   m_Name: EnemyRock
   m_TagString: Untagged
@@ -141,7 +141,7 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &809086441401923784
+--- !u!114 &4308135540559806728
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -153,4 +153,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12c50bdab97b3d8409ac55124007d8e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
-  damage: 10
+  damage: 15

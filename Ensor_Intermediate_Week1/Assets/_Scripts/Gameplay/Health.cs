@@ -1,10 +1,14 @@
-using System.Diagnostics;
+using System;
 using UnityEngine;
 
 public class Health : MonoBehaviour
 {
     public HealthConfig config;
     public int currentHealth;
+
+    public event Action<int> OnHealthChanged;
+
+    private bool isDead = false;
 
     void Start()
     {
@@ -14,12 +18,17 @@ public class Health : MonoBehaviour
         }
         else
         {
-            UnityEngine.Debug.LogWarning(gameObject.name + " has no HealthConfig assigned.");
+            Debug.LogWarning(gameObject.name + " has no HealthConfig assigned.");
         }
     }
 
-    void Update()
+    public void TakeDamage(int amount)
     {
+        if (isDead) return;
+
+        currentHealth -= amount;
+        OnHealthChanged?.Invoke(currentHealth);
+
         if (currentHealth <= 0)
         {
             Die();
@@ -28,6 +37,7 @@ public class Health : MonoBehaviour
 
     void Die()
     {
+        isDead = true;
         Destroy(gameObject);
     }
 }

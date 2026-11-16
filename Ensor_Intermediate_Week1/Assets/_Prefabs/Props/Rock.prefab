@@ -13,9 +13,7 @@ GameObject:
   - component: {fileID: 2425403239208760910}
   - component: {fileID: 5352731263108617345}
   - component: {fileID: 3198617286385904253}
-  - component: {fileID: 1762672561030875465}
-  - component: {fileID: 6766818762394824525}
-  - component: {fileID: 7525261250371512867}
+  - component: {fileID: -2290127191594655023}
   m_Layer: 0
   m_Name: Rock
   m_TagString: Projectile
@@ -110,7 +108,7 @@ SphereCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -143,7 +141,7 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 0
---- !u!114 &1762672561030875465
+--- !u!114 &-2290127191594655023
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -152,39 +150,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 7800569510950983322}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6b2a48b55ebe17b4c86ba7a2c7b3f7a7, type: 3}
+  m_Script: {fileID: 11500000, guid: 4b6a32c96d0f6d746ab8ac40ed55c64c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RockProjectile
   damage: 10
---- !u!114 &6766818762394824525
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7800569510950983322}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b1a2ec739faac414c8f1908fea12fbde, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GrabObject
-  itemName: Rock
-  weight: 10
-  canBeThrown: 1
-  playerInRange: 0
---- !u!114 &7525261250371512867
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7800569510950983322}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b1a2ec739faac414c8f1908fea12fbde, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GrabObject
-  itemName: New Item
-  weight: 10
-  canBeThrown: 0
-  playerInRange: 0
