@@ -413,8 +413,6 @@ MonoBehaviour:
   damage: 10
   attackRange: 15
   attackCooldown: 5
-  lastAttackTime: 0
-  player: {fileID: 0}
 --- !u!1 &334254363
 GameObject:
   m_ObjectHideFlags: 0
@@ -1873,8 +1871,6 @@ MonoBehaviour:
   damage: 10
   attackRange: 2
   attackCooldown: 5
-  lastAttackTime: 0
-  player: {fileID: 0}
 --- !u!1 &1899727681
 GameObject:
   m_ObjectHideFlags: 0
