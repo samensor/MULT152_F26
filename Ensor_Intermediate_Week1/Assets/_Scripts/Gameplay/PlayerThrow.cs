@@ -35,7 +35,7 @@ public class PlayerThrow : MonoBehaviour
 
         Rigidbody rb = playerGrab.HeldObject.GetComponent<Rigidbody>();
 
-        if (rb == null)
+        if(rb == null)
         {
             Debug.Log("Help Object is missing Rigidbody!");
             return;
