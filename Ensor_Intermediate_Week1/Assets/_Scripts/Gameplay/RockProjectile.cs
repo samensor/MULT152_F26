@@ -4,16 +4,16 @@ public class RockProjectile : MonoBehaviour
 {
     public int damage = 10;
 
-    private void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter(Collider other)
     {
-        if (collision.gameObject.CompareTag("Enemy"))
+        if (other.gameObject.CompareTag("Enemy"))
         {
-            EnemyHealth enemy = collision.gameObject.GetComponent<EnemyHealth>();
+            EnemyHealth enemy = other.gameObject.GetComponent<EnemyHealth>();
 
             if (enemy != null)
             {
                 enemy.TakeDamage(damage);
-                Debug.Log(collision.gameObject.name + " took damage, Health: " + enemy.health);
+                Debug.Log(other.gameObject.name + " took damage, Health: " + enemy.health);
             }
         }
     }

@@ -1,6 +1,7 @@
 using UnityEngine;
 using TMPro;
 
+
 public class CarryUI : MonoBehaviour
 {
     public PlayerGrab playerGrab;
@@ -22,7 +23,7 @@ public class CarryUI : MonoBehaviour
             targetName = targeting.CurrentTarget.name;
         }
 
-        carryInfoText.text = "Carrying: " + playerGrab.carriedItemName +
+        carryInfoText.text = "Carrying: " + playerGrab.carriedItemName + 
         "\nWeight: " + playerGrab.carriedWeight + "\nJump Force: " + playerJump.CurrentJumpForce.ToString("F1");
 
         targetInfoText.text = "Target: " + targetName;

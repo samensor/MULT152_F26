@@ -3,23 +3,26 @@ using UnityEngine.InputSystem;
 
 public class PlayerGrab : MonoBehaviour
 {
-    public InputActionReference grabAction;
-    public Transform heldPoint;
+   public InputActionReference grabAction;
 
-    [HideInInspector]
-    public string carriedItemName = "Nothing";
-    public float carriedWeight;
+   public Transform holdPoint;
 
-    private GameObject heldObject;
+   private GameObject heldObject;
+   
+   [HideInInspector]
+   public string carriedItemName = "Nothing";
+   
+   [HideInInspector]
+   public float carriedWeight = 0f;
 
     public GameObject HeldObject
     {
-        get { return heldObject; }
+        get { return heldObject;}
     }
 
-    void Update()
+   void Update()
     {
-        if (grabAction != null && grabAction.action.triggered)
+        if (grabAction.action.triggered)
         {
             if (heldObject == null)
             {
@@ -44,17 +47,19 @@ public class PlayerGrab : MonoBehaviour
             {
                 heldObject = col.gameObject;
 
-                carriedItemName = grabObject.itemName;
-                carriedWeight = grabObject.weight;
-
-                heldObject.transform.SetParent(heldPoint);
-                heldObject.transform.localPosition = Vector3.zero;
+                GrabObject grabData = heldObject.GetComponent<GrabObject>();
+                carriedItemName = grabData.itemName;
+                carriedWeight = grabData.weight;
 
                 Rigidbody rb = heldObject.GetComponent<Rigidbody>();
+
                 if (rb != null)
                 {
                     rb.isKinematic = true;
                 }
+
+                heldObject.transform.SetParent(holdPoint);
+                heldObject.transform.localPosition = Vector3.zero;
 
                 return;
             }
@@ -63,15 +68,8 @@ public class PlayerGrab : MonoBehaviour
 
     void DropObject()
     {
-        ReleaseHeldObject();
-    }
-
-    
-    public void ReleaseHeldObject()
-    {
-        if (heldObject == null) return;
-
         Rigidbody rb = heldObject.GetComponent<Rigidbody>();
+
         heldObject.transform.SetParent(null);
 
         if (rb != null)
@@ -82,5 +80,17 @@ public class PlayerGrab : MonoBehaviour
         heldObject = null;
         carriedItemName = "Nothing";
         carriedWeight = 0f;
+    }
+
+    public void ReleaseHeldObject()
+    {
+        if (heldObject == null) return;
+
+        heldObject.transform.SetParent(null);
+
+        carriedItemName = "Nothing";
+        carriedWeight = 0;
+
+        heldObject = null;
     }
 }

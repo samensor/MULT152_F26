@@ -1,35 +1,43 @@
+using System;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class Health : MonoBehaviour
 {
-    public Slider healthSlider;
-    public int maxHealth = 100;
+    public HealthConfig config;
     public int currentHealth;
 
+    public event Action<int> OnHealthChanged;
+
+    private bool isDead = false;
 
     void Start()
     {
-        currentHealth = maxHealth;
-        healthSlider.maxValue = maxHealth;
-        healthSlider.value = currentHealth;
-    }
-
-    public void TakeDamage(int damage)
-    {
-        currentHealth -= damage;
-
-        healthSlider.value = currentHealth;
-
-        if (currentHealth <= 0)
+        if (config != null)
         {
-            Death();
+            currentHealth = config.maxHealth;
+        }
+        else
+        {
+            Debug.LogWarning(gameObject.name + " has no HealthConfig assigned.");
         }
     }
 
-    void Death()
+    public void TakeDamage(int amount)
     {
-        Debug.Log(gameObject.name + " died");
+        if (isDead) return;
+
+        currentHealth -= amount;
+        OnHealthChanged?.Invoke(currentHealth);
+
+        if (currentHealth <= 0)
+        {
+            Die();
+        }
+    }
+
+    void Die()
+    {
+        isDead = true;
         Destroy(gameObject);
     }
 }

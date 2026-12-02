@@ -1,14 +1,5 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
-
-public enum CameraMode
-{
-    FirstPerson,
-    ThirdPerson,
-    FocusAim,
-    LockOn
-}
 
 public class PlayerCameraManager : MonoBehaviour
 {
@@ -29,16 +20,16 @@ public class PlayerCameraManager : MonoBehaviour
 
     private void OnEnable()
     {
-        if (toggleCameraAction != null) toggleCameraAction.action.Enable();
-        if (aimAction != null) aimAction.action.Enable();
-        if (lockOnAction != null) lockOnAction.action.Enable();
+        toggleCameraAction.action.Enable();
+        aimAction.action.Enable();
+        lockOnAction.action.Enable();
     }
 
     private void OnDisable()
     {
-        if (toggleCameraAction != null) toggleCameraAction.action.Disable();
-        if (aimAction != null) aimAction.action.Disable();
-        if (lockOnAction != null) lockOnAction.action.Disable();
+        toggleCameraAction.action.Disable();
+        aimAction.action.Disable();
+        lockOnAction.action.Disable();
     }
 
     void Start()
@@ -54,18 +45,16 @@ public class PlayerCameraManager : MonoBehaviour
         HandleCameraToggle();
         HandleAimMode();
 
-        if (lockOnAction != null && lockOnAction.action.triggered)
+        if (lockOnAction.action.triggered)
         {
-            if (targeting != null) targeting.ToggleLock();
+            targeting.ToggleLock();
         }
     }
 
     void HandleCameraToggle()
     {
-        if (toggleCameraAction == null || !toggleCameraAction.action.triggered)
-        {
+        if (!toggleCameraAction.action.triggered)
             return;
-        }
 
         if (currentMode == CameraMode.FirstPerson)
         {
@@ -82,23 +71,21 @@ public class PlayerCameraManager : MonoBehaviour
     void HandleAimMode()
     {
         if (currentMode == CameraMode.FirstPerson)
-        {
             return;
-        }
 
-        if (aimAction != null && aimAction.action.IsPressed())
+        if (aimAction.action.IsPressed())
         {
-            if (currentMode != CameraMode.FocusAim)
+            if (currentMode != CameraMode.ShoulderAim)
             {
                 previousMode = currentMode;
-                currentMode = CameraMode.FocusAim;
+                currentMode = CameraMode.ShoulderAim;
 
                 UpdateCameraState();
             }
         }
         else
         {
-            if (currentMode == CameraMode.FocusAim)
+            if (currentMode == CameraMode.ShoulderAim)
             {
                 currentMode = CameraMode.ThirdPerson;
 
@@ -109,9 +96,52 @@ public class PlayerCameraManager : MonoBehaviour
 
     void UpdateCameraState()
     {
-        if (firstPersonCamera == null || thirdPersonCamera == null) return;
+        switch (currentMode)
+        {
+            case CameraMode.FirstPerson:
 
-        firstPersonCamera.SetActive(currentMode == CameraMode.FirstPerson);
-        thirdPersonCamera.SetActive(currentMode == CameraMode.ThirdPerson || currentMode == CameraMode.FocusAim || currentMode == CameraMode.LockOn);
+                firstPersonCamera.SetActive(true);
+                thirdPersonCamera.SetActive(false);
+
+                Cursor.lockState = CursorLockMode.Locked;
+                Cursor.visible = false;
+
+                Debug.Log("Camera: First Person");
+
+                break;
+
+            case CameraMode.ThirdPerson:
+
+                firstPersonCamera.SetActive(false);
+                thirdPersonCamera.SetActive(true);
+
+                Debug.Log("Camera: Third Person");
+
+                break;
+
+            case CameraMode.ShoulderAim:
+
+                firstPersonCamera.SetActive(false);
+                thirdPersonCamera.SetActive(true);
+
+                Debug.Log("Camera: Shoulder Aim");
+
+                break;
+        }
+    }
+
+    public bool IsFirstPerson()
+    {
+        return currentMode == CameraMode.FirstPerson;
+    }
+
+    public bool IsThirdPerson()
+    {
+        return currentMode == CameraMode.ThirdPerson;
+    }
+
+    public bool IsAiming()
+    {
+        return currentMode == CameraMode.ShoulderAim;
     }
 }

@@ -6,7 +6,13 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/OutdoorsScene.unity
-    guid: 8124e5870f4fd4c779e7a5f994e84ad1
+    path: Assets/_Scenes/MainMenu.unity
+    guid: 2721d79141b5b3449b31ed4b8a7f5720
+  - enabled: 1
+    path: Assets/_Scenes/Level_O1.unity
+    guid: b09d52f36b8c9c14990c8992aeda3a20
+  - enabled: 1
+    path: Assets/_Scenes/Level_02.unity
+    guid: e4c0275c477f2e643a52378d107edd78
   m_configObjects:
-    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 9d58b222a12616047b69109a4d9b620d, type: 3}
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: c2083bbff321ba744a0c43ceda374336, type: 3}
