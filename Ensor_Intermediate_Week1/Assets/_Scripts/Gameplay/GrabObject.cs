@@ -2,6 +2,16 @@ using UnityEngine;
 
 public class GrabObject : MonoBehaviour
 {
+    [Header("Item Infromation")]
+    public string itemName = "New Item";
+
+    [Header("Object Weight")]
+    public float weight = 10f;
+
+    [Header("Attack Settings")]
+    public bool canBeThrown = false;
+
+    [HideInInspector]
     public bool playerInRange = false;
 
     private void OnTriggerEnter(Collider other)
@@ -9,7 +19,7 @@ public class GrabObject : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             playerInRange = true;
-            Debug.Log("Press E to pick up object");
+            Debug.Log("Press E to pick up the object");
         }
     }
 
